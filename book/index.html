@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f8f1e1">
+<title>Reader Corner | Kibou &amp; Mikou | Cariño</title>
+<link rel="icon" href="../sprite.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* colours taken from the book: jungle greens, river teal, magic lilac and gold, heliconia red, cream paper */
+:root{--paper:#f8f1e1;--paper2:#efe3c8;--ink:#3b2f2a;--ink2:#6b5a4e;--jungle:#2f6b3a;--leaf:#5aa35a;--fern:#8cc56b;--teal:#22a9a6;--river:#7fd3d6;--lilac:#b78fdc;--gold:#f2b33d;--red:#e2492f;--rosa:#e4007c;--r:26px}
+*{box-sizing:border-box;margin:0}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--paper);min-height:100dvh;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+/* paper grain */
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(rgb(59 47 42/.05) 1px,transparent 1.2px) 0 0/7px 7px,linear-gradient(var(--paper),var(--paper2))}
+/* jungle frame: leaves hanging from the top and growing from the bottom */
+.jungle{position:fixed;left:0;right:0;z-index:-1;pointer-events:none;height:30vh;max-height:15rem}
+.jungle.up{top:0}.jungle.bot{bottom:0;transform:scale(-1,-1)}
+.jungle svg{width:100%;height:100%;display:block}
+.sway{transform-origin:50% 0;animation:sway 6s ease-in-out infinite}
+.sway.b{animation-duration:7.5s;animation-delay:-2s}.sway.c{animation-duration:5.2s;animation-delay:-1s}
+@keyframes sway{50%{transform:rotate(2.5deg)}}
+.wrap{max-width:36rem;margin:0 auto;padding:calc(1rem + env(safe-area-inset-top)) 1.25rem calc(7rem + env(safe-area-inset-bottom));min-height:100dvh;display:flex;flex-direction:column}
+.hdr{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
+.home{display:flex;align-items:center;gap:.45rem;color:var(--ink);text-decoration:none;font-family:Fredoka,sans-serif;font-weight:700;letter-spacing:.08em;font-size:.95rem;background:rgb(248 241 225/.85);padding:.35rem .7rem .35rem .5rem;border-radius:999px}
+.home svg{width:1.4rem;height:1.6rem;color:var(--rosa)}
+/* title: a little storybook cover */
+.cover{margin:3.2rem auto 0;text-align:center;position:relative}
+.cover small{display:inline-block;font-family:Fredoka,sans-serif;font-weight:600;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);background:var(--paper);padding:.3rem .8rem;border-radius:999px}
+.cover h1{font-family:Fredoka,sans-serif;font-weight:700;font-size:clamp(2.6rem,12vw,4rem);line-height:1;margin:.6rem 0 .2rem;color:var(--jungle);letter-spacing:-.01em}
+.cover h1 span{display:block;font-size:.45em;color:var(--gold);margin:.15em 0;transform:rotate(-4deg)}
+.cover p{font-size:1.05rem;font-weight:600;color:var(--ink2)}
+/* two cubs: Kibou (white, spotted) and Mikou (gold, spotted) peek and blink */
+.cubs{display:flex;justify-content:center;gap:1.4rem;margin:1.2rem 0 .4rem}
+.cub{width:4.6rem;height:4.6rem;border:0;background:none;padding:0;cursor:pointer;animation:hop 3.2s ease-in-out infinite}
+.cub+.cub{animation-delay:-1.6s}
+.cub svg{width:100%;height:100%;overflow:visible}
+.cub .lid{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+.cub:active,.cub.boing{animation:boing .5s ease}
+@keyframes hop{50%{transform:translateY(-5px)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
+@keyframes boing{30%{transform:translateY(-14px) rotate(-6deg)}60%{transform:translateY(0) rotate(4deg)}}
+.hint{text-align:center;font-weight:600;font-size:.9rem;color:var(--ink2);margin-bottom:1.4rem}
+/* four storybook tabs: Audiobook + Glossary on top, Author + Birth below */
+.pad{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.tab{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:1rem;min-height:9.5rem;border:0;border-radius:var(--r);padding:1.1rem 1rem 1rem;cursor:pointer;text-align:left;font:inherit;color:var(--fg,#fff);background:var(--c);box-shadow:0 6px 0 var(--d),0 14px 24px -10px rgb(59 47 42/.45);transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .2s;overflow:hidden}
+.tab::after{content:"";position:absolute;right:-1.6rem;bottom:-1.6rem;width:6rem;height:6rem;border-radius:50%;background:rgb(255 255 255/.16)}
+.tab:hover{transform:translateY(-4px) rotate(-1deg)}
+.tab:active{transform:translateY(5px);box-shadow:0 1px 0 var(--d),0 6px 12px -8px rgb(59 47 42/.4)}
+.tab:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+.tab svg{width:2.6rem;height:2.6rem;position:relative;z-index:1}
+.tab b{font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(1.02rem,4.4vw,1.25rem);line-height:1.15;position:relative;z-index:1}
+.tab small{display:block;font-family:Nunito,sans-serif;font-weight:600;font-size:.8rem;opacity:.85;margin-top:.25rem}
+.t1{--c:var(--teal);--d:#167a78}
+.t2{--c:var(--gold);--d:#bf8420;--fg:var(--ink)}
+.t3{--c:var(--lilac);--d:#8a63b2}
+.t4{--c:var(--leaf);--d:#3d7a3d}
+.foot{text-align:center;margin-top:2rem;font-weight:600;font-size:.88rem;color:var(--ink2);position:relative;z-index:2}
+.foot a{color:var(--jungle)}
+/* opened page */
+.page{position:fixed;inset:0;z-index:10;display:flex;align-items:flex-end;justify-content:center;background:rgb(47 107 58/.55);backdrop-filter:blur(3px);padding:0 .75rem calc(.75rem + env(safe-area-inset-bottom))}
+.page[hidden]{display:none}
+.sheet{width:min(36rem,100%);max-height:88dvh;overflow:auto;background:var(--paper);border-radius:var(--r) var(--r) 18px 18px;box-shadow:0 30px 60px -20px rgb(0 0 0/.5);padding:1.5rem 1.3rem 1.6rem;transform-origin:50% 100%;animation:open .5s cubic-bezier(.34,1.4,.64,1)}
+@keyframes open{from{transform:translateY(60px) rotateX(18deg);opacity:0}}
+@media (min-width:640px){.page{align-items:center}.sheet{border-radius:var(--r)}}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.6rem}
+.sheet-h h2{font-family:Fredoka,sans-serif;font-weight:700;font-size:1.6rem;line-height:1.1;color:var(--c)}
+.x{flex:none;width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:var(--paper2);color:var(--ink);font-size:1.3rem;cursor:pointer}
+.sheet p{line-height:1.7;font-weight:600;font-size:1.02rem;color:var(--ink2);margin:.6rem 0}
+.soon{display:flex;align-items:center;gap:.9rem;background:#fff;border:2px dashed var(--c);border-radius:18px;padding:1rem 1.1rem;margin-top:.8rem;font-family:Fredoka,sans-serif;font-weight:600;font-size:1.05rem;color:var(--ink)}
+.soon svg{flex:none;width:2.4rem;height:2.4rem;color:var(--c)}
+/* audiobook */
+.player{display:flex;align-items:center;gap:1rem;background:#fff;border-radius:20px;padding:1rem;margin-top:.8rem}
+.play{flex:none;width:4rem;height:4rem;border-radius:50%;border:0;background:var(--teal);color:#fff;cursor:pointer;box-shadow:0 5px 0 #167a78;display:grid;place-items:center}
+.play:active{transform:translateY(4px);box-shadow:none}
+.play svg{width:1.6rem;height:1.6rem}
+.bar{flex:1;height:.7rem;border-radius:99px;background:var(--paper2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--teal);border-radius:99px}
+/* glossary: tap a card to flip it from Spanish to English */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.75rem;margin-top:.9rem}
+.card{perspective:600px;border:0;background:none;padding:0;cursor:pointer;height:5.5rem;font:inherit}
+.card-in{position:relative;display:block;width:100%;height:100%;transition:transform .5s cubic-bezier(.34,1.3,.64,1);transform-style:preserve-3d}
+.card.flip .card-in{transform:rotateY(180deg)}
+.card .f,.card .b{position:absolute;inset:0;display:grid;place-items:center;border-radius:16px;backface-visibility:hidden;font-family:Fredoka,sans-serif;font-weight:600;font-size:1.15rem;padding:.4rem;text-align:center}
+.card .f{background:var(--gold);color:var(--ink)}
+.card .b{background:#fff;color:var(--jungle);border:2px solid var(--gold);transform:rotateY(180deg)}
+.card small{display:block;font-family:Nunito,sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.1em;opacity:.7}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!-- jungle leaves, drawn once and reused top and bottom -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="lf" d="M0 0C18 10 26 34 20 62C14 86 4 100 0 110C-4 100-14 86-20 62C-26 34-18 10 0 0Z"/>
+    <g id="leaves">
+      <g class="sway"><use href="#lf" transform="translate(30 -10) rotate(-28) scale(1.5)" fill="#2f6b3a"/><use href="#lf" transform="translate(70 -10) rotate(10) scale(1.2)" fill="#5aa35a"/></g>
+      <g class="sway b"><use href="#lf" transform="translate(150 -14) rotate(-8) scale(1.1)" fill="#8cc56b"/><use href="#heli" x="180" y="-6" width="56" height="130"/></g>
+      <g class="sway c"><use href="#lf" transform="translate(860 -10) rotate(12) scale(1.3)" fill="#5aa35a"/><use href="#lf" transform="translate(930 -12) rotate(30) scale(1.6)" fill="#2f6b3a"/><use href="#lf" transform="translate(980 -10) rotate(-6) scale(1)" fill="#8cc56b"/></g>
+      <g class="sway b"><use href="#lf" transform="translate(780 -12) rotate(-20) scale(.9)" fill="#2f6b3a"/><use href="#heli" x="808" y="-6" width="56" height="130"/></g>
+    </g>
+    <symbol id="heli" viewBox="0 0 40 90" overflow="visible"><path d="M20 0v86" stroke="#2f6b3a" stroke-width="3"/><g fill="#e2492f"><path d="M20 14l-16 8 16 4z"/><path d="M20 30l16 8-16 4z"/><path d="M20 46l-16 8 16 4z"/><path d="M20 62l16 8-16 4z"/></g><g fill="#f2b33d"><path d="M5 22l4-1-1 1z"/><path d="M35 38l-4-1 1 1z"/></g></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.1 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.6.8-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.6 4.2 7.2C19.5 16.4 12 21 12 21z"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-abc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 15l2-6 2 6M7.6 13.2h2.8M14 9h2.2a1.5 1.5 0 0 1 0 3H14zm0 3h2.6a1.5 1.5 0 0 1 0 3H14z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M15 4l5 5-10 10H5v-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 6l5 5" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.2 6.3L20 10l-5.8 1.7L12 18l-2.2-6.3L4 10l5.8-1.7zM19 15l.9 2.4 2.1.6-2.1.7L19 21l-.9-2.3-2.1-.7 2.1-.6z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l12-7.5z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4v16H6zm8 0h4v16h-4z"/></symbol>
+    <!-- a jaguar cub face: base colour + spots, set per cub -->
+    <symbol id="cub" viewBox="0 0 100 100">
+      <circle cx="24" cy="24" r="14" fill="var(--fur)"/><circle cx="76" cy="24" r="14" fill="var(--fur)"/>
+      <circle cx="24" cy="25" r="7" fill="#f6b8c8"/><circle cx="76" cy="25" r="7" fill="#f6b8c8"/>
+      <ellipse cx="50" cy="56" rx="40" ry="36" fill="var(--fur)"/>
+      <g fill="var(--spot)"><circle cx="30" cy="40" r="4"/><circle cx="70" cy="38" r="4.5"/><circle cx="50" cy="30" r="3.5"/><circle cx="20" cy="60" r="3.5"/><circle cx="80" cy="62" r="4"/><circle cx="62" cy="28" r="2.5"/></g>
+      <ellipse cx="50" cy="72" rx="20" ry="14" fill="#fff8ec"/>
+      <circle cx="36" cy="54" r="6" fill="#3b2f2a"/><circle cx="64" cy="54" r="6" fill="#3b2f2a"/>
+      <circle cx="38" cy="52" r="2" fill="#fff"/><circle cx="66" cy="52" r="2" fill="#fff"/>
+      <rect class="lid" x="28" y="47" width="16" height="14" rx="7" fill="var(--fur)"/><rect class="lid" x="56" y="47" width="16" height="14" rx="7" fill="var(--fur)"/>
+      <path d="M45 66h10l-5 6z" fill="#e47b8c"/><path d="M50 72c-2 5-8 5-10 2M50 72c2 5 8 5 10 2" fill="none" stroke="#3b2f2a" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+<div class="jungle up" aria-hidden="true"><svg viewBox="0 0 1000 200" preserveAspectRatio="xMinYMin slice"><use href="#leaves"/></svg></div>
+<div class="jungle bot" aria-hidden="true"><svg viewBox="0 0 1000 200" preserveAspectRatio="xMinYMin slice"><use href="#leaves"/></svg></div>
+
+<div class="wrap">
+  <header class="hdr">
+    <a class="home" href="../" translate="no"><svg aria-hidden="true"><use href="../sprite.svg#heart"/></svg>CARIÑO</a>
+  </header>
+
+  <section class="cover">
+    <small>Reader corner</small>
+    <h1 translate="no">Kibou<span>&amp;</span>Mikou</h1>
+    <p>Welcome to the jungle, little reader!</p>
+  </section>
+
+  <div class="cubs">
+    <button class="cub" type="button" aria-label="Say hi to Kibou" style="--fur:#fbf8f2;--spot:#6b6f7a"><svg><use href="#cub"/></svg></button>
+    <button class="cub" type="button" aria-label="Say hi to Mikou" style="--fur:#f2b33d;--spot:#3b2f2a"><svg><use href="#cub"/></svg></button>
+  </div>
+  <p class="hint">Tap a page to open it</p>
+
+  <nav class="pad" aria-label="Reader extras">
+    <button class="tab t1" type="button" data-open="audio"><svg aria-hidden="true"><use href="#i-sound"/></svg><b>Audiobook<small>Listen to the story</small></b></button>
+    <button class="tab t2" type="button" data-open="glossary"><svg aria-hidden="true"><use href="#i-abc"/></svg><b>Glossary<small>Spanish ↔ English</small></b></button>
+    <button class="tab t3" type="button" data-open="author"><svg aria-hidden="true"><use href="#i-pen"/></svg><b>About the author<small>Meet Gabriela</small></b></button>
+    <button class="tab t4" type="button" data-open="birth"><svg aria-hidden="true"><use href="#i-spark"/></svg><b>Birth of Kibou &amp; Mikou<small>How they came to life</small></b></button>
+  </nav>
+
+  <p class="foot">Thank you for reading with us. <a href="mailto:info@carino.com.au">info@carino.com.au</a></p>
+</div>
+
+<div class="page" id="page" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t">
+    <div class="sheet-h"><h2 id="sheet-t"></h2><button class="x" type="button" id="x" aria-label="Close">✕</button></div>
+    <div id="sheet-b"></div>
+  </div>
+</div>
+
+<script>
+/* ===== BOOK CONTENT: fill these in, the page updates itself ===== */
+const BOOK = {
+  // audiobook: put the mp3 in /audio and write its path, e.g. '/audio/kibou-y-mikou.mp3'
+  audio: '',
+  // glossary: one pair per word, Spanish first then English, e.g. ['corazón', 'heart']
+  glossary: [],
+  // about the author: one string per paragraph
+  author: [
+    'Gabriela Garza is a teacher and educational leader passionate about helping people connect through creativity, culture, and care.',
+    'She founded Cariño, which brings hands-on Mexican cultural incursions to schools, early childhood centres, aged care and OSHC services in Sydney.'
+  ],
+  // the birth of Kibou & Mikou: one string per paragraph
+  birth: []
+};
+/* ================================================================ */
+const PAGES = {
+  audio: { t: 'Audiobook', c: 'var(--teal)', i: 'i-sound' },
+  glossary: { t: 'Glossary', c: '#bf8420', i: 'i-abc' },
+  author: { t: 'About the author', c: '#8a63b2', i: 'i-pen' },
+  birth: { t: 'Birth of Kibou & Mikou', c: 'var(--jungle)', i: 'i-spark' }
+};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const soon = i => `<div class="soon"><svg aria-hidden="true"><use href="#${i}"/></svg><span>Coming soon! Kibou and Mikou are still getting this page ready.</span></div>`;
+const paras = (list, i) => list.length ? list.map(p => `<p>${esc(p)}</p>`).join('') : soon(i);
+const BODY = {
+  audio: () => BOOK.audio
+    ? `<p>Snuggle up and listen to the whole story, read aloud.</p><div class="player"><button class="play" type="button" id="play" aria-label="Play"><svg><use href="#i-play"/></svg></button><div class="bar"><i id="prog"></i></div></div><audio id="aud" preload="none" src="${esc(BOOK.audio)}"></audio>`
+    : soon('i-sound'),
+  glossary: () => BOOK.glossary.length
+    ? `<p>Tap a word to turn it from Spanish into English.</p><div class="cards">${BOOK.glossary.map(([es, en]) => `<button class="card" type="button" aria-label="${esc(es)}: ${esc(en)}"><span class="card-in"><span class="f" lang="es"><span><small>ESPAÑOL</small>${esc(es)}</span></span><span class="b"><span><small>ENGLISH</small>${esc(en)}</span></span></span></button>`).join('')}</div>`
+    : soon('i-abc'),
+  author: () => paras(BOOK.author, 'i-pen'),
+  birth: () => paras(BOOK.birth, 'i-spark')
+};
+const page = document.getElementById('page'), sheet = page.querySelector('.sheet');
+let from = null;
+const open = (id, btn) => {
+  from = btn; const p = PAGES[id];
+  sheet.style.setProperty('--c', p.c);
+  document.getElementById('sheet-t').textContent = p.t;
+  const b = document.getElementById('sheet-b'); b.innerHTML = BODY[id]();
+  b.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => c.classList.toggle('flip')));
+  const aud = b.querySelector('#aud');
+  if (aud) {
+    const play = b.querySelector('#play'), set = on => { play.innerHTML = `<svg><use href="#${on ? 'i-pause' : 'i-play'}"/></svg>`; play.setAttribute('aria-label', on ? 'Pause' : 'Play'); };
+    play.addEventListener('click', () => aud.paused ? aud.play() : aud.pause());
+    aud.addEventListener('play', () => set(true)); aud.addEventListener('pause', () => set(false));
+    aud.addEventListener('timeupdate', () => { b.querySelector('#prog').style.width = (aud.currentTime / aud.duration * 100 || 0) + '%'; });
+  }
+  page.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('x').focus();
+};
+const close = () => { const a = page.querySelector('audio'); if (a) a.pause(); page.hidden = true; document.body.style.overflow = ''; from && from.focus(); };
+document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => open(b.dataset.open, b)));
+document.getElementById('x').addEventListener('click', close);
+page.addEventListener('click', e => { if (e.target === page) close(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !page.hidden) close(); });
+// the cubs jump when tapped
+document.querySelectorAll('.cub').forEach(c => c.addEventListener('click', () => { c.classList.remove('boing'); void c.offsetWidth; c.classList.add('boing'); }));
+</script>
+</body>
+</html>
