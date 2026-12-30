@@ -90,6 +90,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-grad
 .card .b{background:#fff;color:var(--jungle);border:2px solid var(--gold);transform:rotateY(180deg)}
 .card small{display:block;font-family:Nunito,sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.1em;opacity:.7}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.lockmsg{text-align:center;margin:1.6rem auto 2rem;max-width:26rem}
+.lockmsg h2{font-family:Fredoka,sans-serif;font-weight:600;font-size:1.5rem;line-height:1.2;color:var(--jungle)}
+.lockmsg p{margin:.6rem 0 1.4rem;font-weight:600;font-size:1.05rem;color:var(--ink2)}
+.lockmsg a{display:inline-block;font-family:Fredoka,sans-serif;font-weight:600;font-size:1.1rem;color:#fff;background:var(--jungle);text-decoration:none;padding:.85rem 1.6rem;border-radius:999px}
+.lockmsg a:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
 </style>
 </head>
 <body>
@@ -136,91 +141,24 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-grad
   <section class="cover">
     <small>Reader corner</small>
     <h1 translate="no">Kibou<span>&amp;</span>Mikou</h1>
-    <p>Welcome to the jungle, little reader!</p>
+    <p>A secret corner of the jungle</p>
   </section>
 
   <div class="cubs">
     <button class="cub" type="button" aria-label="Say hi to Kibou" style="--fur:#fbf8f2;--spot:#6b6f7a"><svg><use href="#cub"/></svg></button>
     <button class="cub" type="button" aria-label="Say hi to Mikou" style="--fur:#f2b33d;--spot:#3b2f2a"><svg><use href="#cub"/></svg></button>
   </div>
-  <p class="hint">Tap a page to open it</p>
-
-  <nav class="pad" aria-label="Reader extras">
-    <button class="tab t1" type="button" data-open="audio"><svg aria-hidden="true"><use href="#i-sound"/></svg><b>Audiobook<small>Listen to the story</small></b></button>
-    <button class="tab t2" type="button" data-open="glossary"><svg aria-hidden="true"><use href="#i-abc"/></svg><b>Glossary<small>Spanish ↔ English</small></b></button>
-    <button class="tab t3" type="button" data-open="author"><svg aria-hidden="true"><use href="#i-pen"/></svg><b>About the author<small>Meet Gabriela</small></b></button>
-    <button class="tab t4" type="button" data-open="birth"><svg aria-hidden="true"><use href="#i-spark"/></svg><b>Birth of Kibou &amp; Mikou<small>How they came to life</small></b></button>
-  </nav>
+  <div class="lockmsg">
+    <h2>This page lives inside the book</h2>
+    <p>Scan the QR code in your copy of Kibou &amp; Mikou to open it.</p>
+    <a href="../the-book.html">See the book</a>
+  </div>
 
   <p class="foot">Thank you for reading with us. <a href="mailto:info@carino.com.au">info@carino.com.au</a></p>
 </div>
-
-<div class="page" id="page" hidden>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t">
-    <div class="sheet-h"><h2 id="sheet-t"></h2><button class="x" type="button" id="x" aria-label="Close">✕</button></div>
-    <div id="sheet-b"></div>
-  </div>
-</div>
-
 <script>
-/* ===== BOOK CONTENT: fill these in, the page updates itself ===== */
-const BOOK = {
-  // audiobook: put the mp3 in /audio and write its path, e.g. '/audio/kibou-y-mikou.mp3'
-  audio: '',
-  // glossary: one pair per word, Spanish first then English, e.g. ['corazón', 'heart']
-  glossary: [],
-  // about the author: one string per paragraph
-  author: [
-    'Gabriela Garza is a teacher and educational leader passionate about helping people connect through creativity, culture, and care.',
-    'She founded Cariño, which brings hands-on Mexican cultural incursions to schools, early childhood centres, aged care and OSHC services in Sydney.'
-  ],
-  // the birth of Kibou & Mikou: one string per paragraph
-  birth: []
-};
-/* ================================================================ */
-const PAGES = {
-  audio: { t: 'Audiobook', c: 'var(--teal)', i: 'i-sound' },
-  glossary: { t: 'Glossary', c: '#bf8420', i: 'i-abc' },
-  author: { t: 'About the author', c: '#8a63b2', i: 'i-pen' },
-  birth: { t: 'Birth of Kibou & Mikou', c: 'var(--jungle)', i: 'i-spark' }
-};
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const soon = i => `<div class="soon"><svg aria-hidden="true"><use href="#${i}"/></svg><span>Coming soon! Kibou and Mikou are still getting this page ready.</span></div>`;
-const paras = (list, i) => list.length ? list.map(p => `<p>${esc(p)}</p>`).join('') : soon(i);
-const BODY = {
-  audio: () => BOOK.audio
-    ? `<p>Snuggle up and listen to the whole story, read aloud.</p><div class="player"><button class="play" type="button" id="play" aria-label="Play"><svg><use href="#i-play"/></svg></button><div class="bar"><i id="prog"></i></div></div><audio id="aud" preload="none" src="${esc(BOOK.audio)}"></audio>`
-    : soon('i-sound'),
-  glossary: () => BOOK.glossary.length
-    ? `<p>Tap a word to turn it from Spanish into English.</p><div class="cards">${BOOK.glossary.map(([es, en]) => `<button class="card" type="button" aria-label="${esc(es)}: ${esc(en)}"><span class="card-in"><span class="f" lang="es"><span><small>ESPAÑOL</small>${esc(es)}</span></span><span class="b"><span><small>ENGLISH</small>${esc(en)}</span></span></span></button>`).join('')}</div>`
-    : soon('i-abc'),
-  author: () => paras(BOOK.author, 'i-pen'),
-  birth: () => paras(BOOK.birth, 'i-spark')
-};
-const page = document.getElementById('page'), sheet = page.querySelector('.sheet');
-let from = null;
-const open = (id, btn) => {
-  from = btn; const p = PAGES[id];
-  sheet.style.setProperty('--c', p.c);
-  document.getElementById('sheet-t').textContent = p.t;
-  const b = document.getElementById('sheet-b'); b.innerHTML = BODY[id]();
-  b.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => c.classList.toggle('flip')));
-  const aud = b.querySelector('#aud');
-  if (aud) {
-    const play = b.querySelector('#play'), set = on => { play.innerHTML = `<svg><use href="#${on ? 'i-pause' : 'i-play'}"/></svg>`; play.setAttribute('aria-label', on ? 'Pause' : 'Play'); };
-    play.addEventListener('click', () => aud.paused ? aud.play() : aud.pause());
-    aud.addEventListener('play', () => set(true)); aud.addEventListener('pause', () => set(false));
-    aud.addEventListener('timeupdate', () => { b.querySelector('#prog').style.width = (aud.currentTime / aud.duration * 100 || 0) + '%'; });
-  }
-  page.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('x').focus();
-};
-const close = () => { const a = page.querySelector('audio'); if (a) a.pause(); page.hidden = true; document.body.style.overflow = ''; from && from.focus(); };
-document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => open(b.dataset.open, b)));
-document.getElementById('x').addEventListener('click', close);
-page.addEventListener('click', e => { if (e.target === page) close(); });
-addEventListener('keydown', e => { if (e.key === 'Escape' && !page.hidden) close(); });
-// the cubs jump when tapped
-document.querySelectorAll('.cub').forEach(c => c.addEventListener('click', () => { c.classList.remove('boing'); void c.offsetWidth; c.classList.add('boing'); }));
+// A device that already scanned the QR goes straight back in.
+try { const p = localStorage.getItem('carinoBook'); if (p && /^\/book\/?$/.test(location.pathname)) location.replace(p); } catch (_) {}
 </script>
 </body>
 </html>
