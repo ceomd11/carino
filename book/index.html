@@ -156,9 +156,5 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-grad
 
   <p class="foot">Thank you for reading with us. <a href="mailto:info@carino.com.au">info@carino.com.au</a></p>
 </div>
-<script>
-// A device that already scanned the QR goes straight back in.
-try { const p = localStorage.getItem('carinoBook'); if (p && /^\/book\/?$/.test(location.pathname)) location.replace(p); } catch (_) {}
-</script>
 </body>
 </html>
